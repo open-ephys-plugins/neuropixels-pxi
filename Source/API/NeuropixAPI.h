@@ -438,7 +438,10 @@ namespace Neuropixels {
      *
      * If a device with the specified platform and serial number is discovered (using #np_scanBS), it will be automatically
      * mapped to the specified slot. Mapping a device that is already mapped to the same slot succeeds without changing
-     * the existing mapping. Mapping it to another slot, or mapping another device to an occupied slot, returns WRONG_SLOT.
+     * the existing mapping. Mapping a OneBox that is already mapped to another, free slot moves it to the new slot: the
+     * old slot is unmapped first (an opened OneBox is closed). If the driver cannot be created on the new slot, the OneBox
+     * remains unmapped and FAILED is returned. Mapping a device to a slot occupied by another device returns WRONG_SLOT
+     * (PXI devices are fixed to their geographic slot).
      * Note: A PXI basestation device is automatically mapped to a slot corresponding to its PXI geographic location
      *
      * @param[in] serial_number: Serial number of the basestation.
